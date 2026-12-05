@@ -190,6 +190,12 @@ export function WorkPage({
             {ordered.map((project, i) => {
               const isActive = i === activeIndex;
               const curiosity = curiosityFor(project);
+              const remLaptop = ordered.length % 3;
+              const remTablet = ordered.length % 2;
+              const fillLastLaptop =
+                i === ordered.length - 1 && remLaptop !== 0;
+              const fillLastTablet =
+                i === ordered.length - 1 && remTablet !== 0;
               return (
                 <motion.button
                   key={project.id}
@@ -204,12 +210,30 @@ export function WorkPage({
                     delay: i * 0.05,
                   }}
                   className={`group relative w-full overflow-hidden rounded-[1.85rem] border-[1.5px] border-[#A8C5EB] bg-[#F5F7FA] text-left shadow-[0_10px_28px_rgba(0,0,0,0.08)] transition-all duration-300 ${
+                    fillLastTablet ? "tablet:col-span-2" : ""
+                  } ${
+                    fillLastLaptop
+                      ? remLaptop === 1
+                        ? "laptop:col-span-3"
+                        : "laptop:col-span-2"
+                      : "laptop:col-span-1"
+                  } ${
+                    fillLastLaptop
+                      ? "laptop:grid laptop:grid-cols-2 laptop:items-stretch laptop:gap-5 laptop:p-4"
+                      : ""
+                  } ${
                     isActive
                       ? "border-brown shadow-[0_18px_44px_rgba(139,94,60,0.22)]"
                       : "hover:-translate-y-1 hover:border-[#8FB0DE]"
                   }`}
                 >
-                  <div className="relative h-44 overflow-hidden rounded-t-[1.75rem]">
+                  <div
+                    className={`relative h-44 overflow-hidden rounded-t-[1.75rem] ${
+                      fillLastLaptop
+                        ? "laptop:h-full laptop:min-h-[220px] laptop:rounded-[1.35rem]"
+                        : ""
+                    }`}
+                  >
                     <img
                       src={coverFor(project, i)}
                       alt=""
@@ -223,7 +247,13 @@ export function WorkPage({
                       {shortTitle(project.title)}
                     </span>
                   </div>
-                  <div className="space-y-2 px-5 py-5 tablet:px-6">
+                  <div
+                    className={`space-y-2 px-5 py-5 tablet:px-6 ${
+                      fillLastLaptop
+                        ? "laptop:flex laptop:flex-col laptop:justify-center laptop:px-2 laptop:py-3 laptop:pr-3"
+                        : ""
+                    }`}
+                  >
                     <p className="text-400 font-semibold leading-snug text-neutral-900">
                       {curiosity.hook}
                     </p>

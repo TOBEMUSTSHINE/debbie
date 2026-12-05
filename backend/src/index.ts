@@ -19,15 +19,15 @@ app.set("trust proxy", 1);
 
 let dbReady: Promise<unknown> | null = null;
 function ensureDb(): Promise<unknown> {
-  if (!dbReady) dbReady = connectDb();
+  if (!dbReady) {
+    dbReady = connectDb().catch((err) => {
+      // Allow a later request to retry after Atlas/network is fixed.
+      dbReady = null;
+      throw err;
+    });
+  }
   return dbReady;
 }
-
-app.use((_req, _res, next) => {
-  void ensureDb()
-    .then(() => next())
-    .catch((err) => next(err));
-});
 
 app.use(
   helmet({
@@ -48,12 +48,10 @@ app.use(
 app.use(
   cors({
     origin: (origin, cb) => {
-      // Same-origin (Vercel rewrite) and health checks omit or match allowlist.
       if (!origin || config.corsOrigins.includes(origin)) {
         cb(null, true);
         return;
       }
-      // Allow the deployment host itself when CORS_ORIGINS isn't fully listed.
       if (process.env.VERCEL_URL && origin === `https://${process.env.VERCEL_URL}`) {
         cb(null, true);
         return;
@@ -70,8 +68,19 @@ app.use(rejectSuspiciousPayload);
 app.use(globalLimiter);
 app.disable("x-powered-by");
 
+// Liveness without DB — Render/Vercel can detect an open port.
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, service: "debbie-api", db: "mongodb" });
+  res.json({ ok: true, service: "debbie-api" });
+});
+
+app.use((req, res, next) => {
+  if (req.path === "/api/health") {
+    next();
+    return;
+  }
+  void ensureDb()
+    .then(() => next())
+    .catch((err) => next(err));
 });
 
 app.use("/api/auth", authRouter);
@@ -103,22 +112,28 @@ app.use(
       return;
     }
     console.error(err);
-    res.status(500).json({ error: "Internal server error" });
+    const isMongo =
+      err.name === "MongooseServerSelectionError" ||
+      /Mongo|whitelist|IP/i.test(err.message);
+    res.status(isMongo ? 503 : 500).json({
+      error: isMongo
+        ? "Database unavailable. Check MongoDB Atlas Network Access (allow 0.0.0.0/0 for Render)."
+        : "Internal server error",
+    });
   }
 );
 
 export default app;
 
-// Local / non-Vercel process: listen on a port after DB connects.
+// Local / Render: bind immediately so the host detects an open port.
 if (!process.env.VERCEL) {
-  ensureDb()
-    .then(() => {
-      app.listen(config.port, () => {
-        console.log(`API listening on http://localhost:${config.port}`);
-      });
-    })
-    .catch((err) => {
-      console.error("Failed to start API", err);
-      process.exit(1);
-    });
+  app.listen(config.port, () => {
+    console.log(`API listening on http://localhost:${config.port}`);
+  });
+  void ensureDb().catch((err) => {
+    console.error(
+      "MongoDB not connected yet (API is up; requests needing DB will retry):",
+      err.message
+    );
+  });
 }

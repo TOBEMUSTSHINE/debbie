@@ -44,3 +44,21 @@ Change these in `.env` before production. You can also create an account at `/ad
 ### Contact → WhatsApp
 
 Send Message saves the enquiry to MongoDB (admin **Messages** tab) and opens a `wa.me` chat to `WHATSAPP_ADMIN_TO` with the message prefilled. No WhatsApp Business API token is used.
+
+## Deploy (Vercel Services)
+
+Root `vercel.json` deploys `frontend/` (Vite) and `backend/` (Express) as one project:
+
+- `/api/*` → Express
+- everything else → Vite SPA
+
+Set these environment variables in the Vercel project (Production + Preview):
+
+- `MONGODB_URI`, `MONGODB_DB_NAME`
+- `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` (≥32 chars, unique)
+- `UPLOADTHING_TOKEN`, `WHATSAPP_ADMIN_TO`
+- `VITE_API_URL=/api`
+- `VITE_UPLOADTHING_URL=/api/uploadthing`
+- `CORS_ORIGINS=https://your-app.vercel.app` (optional; `VERCEL_URL` is also allowed)
+- `ALLOW_PUBLIC_REGISTRATION=false`
+- `NODE_ENV=production`

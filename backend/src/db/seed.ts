@@ -25,18 +25,29 @@ async function seed() {
     email: { $in: ["test@example.com"] },
   });
 
-  const existingAdmin = await User.findOne({ email: config.adminEmail }).lean();
-  if (!existingAdmin) {
-    const passwordHash = bcrypt.hashSync(config.adminPassword, 12);
-    await User.create({
-      _id: uuid(),
+  const userCount = await User.countDocuments();
+  if (config.adminEmail && config.adminPassword) {
+    const existingAdmin = await User.findOne({
       email: config.adminEmail,
-      passwordHash,
-      role: "admin",
-    });
-    console.log(`Created admin: ${config.adminEmail}`);
+    }).lean();
+    if (!existingAdmin) {
+      const passwordHash = bcrypt.hashSync(config.adminPassword, 12);
+      await User.create({
+        _id: uuid(),
+        email: config.adminEmail,
+        passwordHash,
+        role: "admin",
+      });
+      console.log(`Created admin: ${config.adminEmail}`);
+    } else {
+      console.log(`Admin already exists: ${config.adminEmail}`);
+    }
+  } else if (userCount === 0) {
+    console.log(
+      "No ADMIN_EMAIL/ADMIN_PASSWORD set — create the first admin via /admin/register"
+    );
   } else {
-    console.log(`Admin already exists: ${config.adminEmail}`);
+    console.log(`Admin users present: ${userCount}`);
   }
 
   const settingsCount = await SiteSettings.countDocuments();

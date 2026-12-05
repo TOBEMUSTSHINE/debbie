@@ -50,10 +50,10 @@ export const config = {
   ),
   accessTtl: "15m",
   refreshTtlDays: 7,
-  adminEmail: required("ADMIN_EMAIL", "admin@debbieakomolafe.com"),
-  adminPassword: required("ADMIN_PASSWORD", "ChangeMeStrongPass123!"),
-  corsOrigins: (process.env.CORS_ORIGINS ??
-    "http://localhost:5173,http://localhost:5174")
+  /** Optional seed-only bootstrap. Prefer /admin/register when no users exist. */
+  adminEmail: (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase(),
+  adminPassword: process.env.ADMIN_PASSWORD ?? "",
+  corsOrigins: (process.env.CORS_ORIGINS ?? "http://localhost:5173")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean),
@@ -66,7 +66,3 @@ export const config = {
   allowPublicRegistration: process.env.ALLOW_PUBLIC_REGISTRATION === "true",
   isProd,
 };
-
-if (config.isProd && WEAK_SECRETS.has(config.adminPassword)) {
-  throw new Error("ADMIN_PASSWORD must be changed before production");
-}

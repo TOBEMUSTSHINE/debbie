@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 420" fill="none">
+  <defs>
+    <linearGradient id="palmGrad" x1="80" y1="40" x2="200" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#F2F2F2"/>
+      <stop offset="1" stop-color="#DCDCDC"/>
+    </linearGradient>
+    <linearGradient id="fingerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.7" stop-color="#EFEFEF"/>
+      <stop offset="1" stop-color="#D8D8D8"/>
+    </linearGradient>
+    <linearGradient id="sideGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#Cfcfcf"/>
+    </linearGradient>
+    <filter id="handShadow" x="-30%" y="-10%" width="160%" height="140%">
+      <feDropShadow dx="8" dy="22" stdDeviation="18" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Hand hanging DOWN from top: wrist above, fingertips below -->
+  <g filter="url(#handShadow)" transform="rotate(8 130 210)">
+    <!-- Forearm / wrist stump (enters from top of frame) -->
+    <path
+      d="M96 0c-10 0-20 10-22 28L62 120c-2 14 6 26 18 30h78c14-2 24-16 22-32L168 26c-2-16-12-26-28-26H96z"
+      fill="url(#palmGrad)"
+    />
+    <ellipse cx="128" cy="118" rx="52" ry="18" fill="#E8E8E8" opacity="0.9"/>
+
+    <!-- Palm -->
+    <path
+      d="M78 120c-16 8-28 28-26 52 4 48 18 88 42 118 8 10 22 16 36 14 18-2 32-12 42-26 18-24 34-58 40-96 4-24-8-44-28-52-14-6-30-4-42 4-8-18-28-28-48-22-10 4-16 12-16 8z"
+      fill="url(#palmGrad)"
+    />
+
+    <!-- Thumb (viewer left, tucked slightly) -->
+    <path
+      d="M74 168c-22 6-40 28-38 52 2 20 18 34 38 34 14 0 26-8 32-20 10-18 8-40-4-54-10-12-18-16-28-12z"
+      fill="url(#sideGrad)"
+    />
+    <path d="M78 196c8 10 12 24 8 36" stroke="#C8C8C8" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- Index finger -->
+    <path
+      d="M102 268c-6 2-10 10-8 18l18 96c2 12 12 20 24 18 10-2 18-12 16-24l-16-98c-2-12-14-18-34-10z"
+      fill="url(#fingerGrad)"
+    />
+    <path d="M118 300c0 18 2 40 4 58" stroke="#C8C8C8" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Middle finger (longest) -->
+    <path
+      d="M138 274c-6 0-10 8-8 16l22 112c2 14 14 22 26 18 12-2 18-14 16-26L172 278c-2-12-14-18-34-4z"
+      fill="url(#fingerGrad)"
+    />
+    <path d="M156 308c2 22 4 48 6 70" stroke="#C8C8C8" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Ring finger -->
+    <path
+      d="M172 268c-6 2-10 10-8 18l14 92c2 12 12 20 24 16 10-2 16-12 14-24l-12-90c-2-12-14-20-32-12z"
+      fill="url(#fingerGrad)"
+    />
+    <path d="M186 298c0 18 2 40 2 56" stroke="#C8C8C8" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Pinky -->
+    <path
+      d="M198 252c-6 2-8 10-6 16l8 70c2 10 10 16 20 14 8-2 14-10 12-20l-6-68c-2-12-12-18-28-12z"
+      fill="url(#fingerGrad)"
+    />
+
+    <!-- Soft palm crease -->
+    <path d="M96 210c18 10 40 12 62 4" stroke="#C8C8C8" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <path d="M108 236c14 8 32 8 48 0" stroke="#C8C8C8" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+  </g>
+</svg>

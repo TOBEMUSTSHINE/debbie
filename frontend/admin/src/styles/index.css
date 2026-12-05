@@ -1,0 +1,14 @@
+@font-face {
+  font-family: "Integral CF";
+  font-display: swap;
+  font-weight: 900;
+  src: url("../assets/fonts/IntegralCF-Bold.otf") format("opentype");
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply font-sans text-sm text-neutral-900 bg-neutral-200;
+}

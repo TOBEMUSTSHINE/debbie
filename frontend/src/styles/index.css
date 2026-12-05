@@ -1,0 +1,26 @@
+@font-face {
+  font-family: "Integral CF";
+  font-display: swap;
+  font-weight: 900;
+  src: url("../assets/fonts/IntegralCF-Bold.otf") format("opentype");
+}
+
+@tailwind base;
+
+body {
+  @apply font-['DM_Sans',_sans-serif] text-400 text-neutral-900 bg-neutral-100;
+}
+
+@tailwind components;
+@tailwind utilities;
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
